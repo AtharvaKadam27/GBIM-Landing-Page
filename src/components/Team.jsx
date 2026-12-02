@@ -102,48 +102,73 @@ export default function Team() {
         </div>
 
         <div className="team-right reveal">
-          <article className="team-showcase-card" key={active.role}>
-            <div className="team-photo-pane">
+          {index === 0 ? (
+            <article className="team-showcase-card team-showcase-image-card" key="project-manager-og">
               <img
-                src={active.img}
-                alt={active.alt}
-                className="team-photo"
+                src="/images/team-project-manager.png"
+                alt="Project Manager — Strategy & Campaign Direction: Strategy alignment, communication, prioritisation, and campaign direction"
+                className="team-showcase-img"
+                width="1024"
+                height="505"
+                loading="eager"
               />
-            </div>
-
-            <div className="team-details-pane">
-              <h3>{active.role}</h3>
-              <p className="team-role-sub">{active.subtitle}</p>
-              <p className="team-role-desc">{active.description}</p>
-
-              <ul className="team-role-bullets">
-                {active.bullets.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-
-              <div className="team-nav-row">
-                <button
-                  type="button"
-                  className="team-arrow-btn team-arrow-prev"
-                  aria-label="Previous team role"
-                  onClick={handlePrev}
-                >
-                  <span className="team-arrow-flip" aria-hidden="true">
-                    <IconArrow size={17} />
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className="team-arrow-btn team-arrow-next"
-                  aria-label="Next team role"
-                  onClick={handleNext}
-                >
-                  <IconArrow size={17} />
-                </button>
+              <button
+                type="button"
+                className="team-img-hotspot team-img-prev"
+                aria-label="Previous team role"
+                onClick={handlePrev}
+              />
+              <button
+                type="button"
+                className="team-img-hotspot team-img-next"
+                aria-label="Next team role"
+                onClick={handleNext}
+              />
+            </article>
+          ) : (
+            <article className="team-showcase-card" key={active.role}>
+              <div className="team-photo-pane">
+                <img
+                  src={active.img}
+                  alt={active.alt}
+                  className="team-photo"
+                />
               </div>
-            </div>
-          </article>
+
+              <div className="team-details-pane">
+                <h3>{active.role}</h3>
+                <p className="team-role-sub">{active.subtitle}</p>
+                <p className="team-role-desc">{active.description}</p>
+
+                <ul className="team-role-bullets">
+                  {active.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="team-nav-row">
+                  <button
+                    type="button"
+                    className="team-arrow-btn team-arrow-prev"
+                    aria-label="Previous team role"
+                    onClick={handlePrev}
+                  >
+                    <span className="team-arrow-flip" aria-hidden="true">
+                      <IconArrow size={17} />
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    className="team-arrow-btn team-arrow-next"
+                    aria-label="Next team role"
+                    onClick={handleNext}
+                  >
+                    <IconArrow size={17} />
+                  </button>
+                </div>
+              </div>
+            </article>
+          )}
         </div>
       </div>
     </section>

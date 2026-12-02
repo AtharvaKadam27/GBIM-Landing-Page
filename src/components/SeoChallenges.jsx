@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IconArrow, IconChevron, PillButton } from "./ui";
+import { PillButton } from "./ui";
 import { CHALLENGES } from "../data/content";
 
 function IconWarning() {
@@ -43,8 +43,7 @@ function IconRouteFlag() {
   );
 }
 
-function PhoneDashboard({ phone }) {
-  const isUp = phone.trend === "up";
+function PhoneDashboard() {
   return (
     <div className="phone-stage">
       <div className="phone-float-badge phone-badge-search" aria-hidden="true">
@@ -54,7 +53,7 @@ function PhoneDashboard({ phone }) {
         <IconRouteFlag />
       </div>
 
-      <div className="phone" aria-live="polite">
+      <div className="phone">
         <div className="phone-notch" aria-hidden="true">
           <span className="notch-cam" />
         </div>
@@ -64,125 +63,14 @@ function PhoneDashboard({ phone }) {
           <span className="status-dots">••• 5G ▮</span>
         </div>
 
-        <div className="phone-app-head">
-          <div className="phone-app-title">
-            <span className="phone-app-icon" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                <path d="M5 18v-5M11 18V9M17 18V5" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" />
-              </svg>
-            </span>
-            <div>
-              <small>{phone.subtitle}</small>
-              <strong>{phone.title}</strong>
-            </div>
-          </div>
-          <span className="phone-period-pill">
-            {phone.period} <IconChevron size={10} />
-          </span>
-        </div>
-
-        <div className="phone-kpi-card">
-          <div className="phone-kpi-top">
-            <div>
-              <small className="phone-kpi-eyebrow">{phone.kpiLabel}</small>
-              <strong className="phone-kpi-val">{phone.bigValue}</strong>
-            </div>
-            <span className={`phone-trend-chip${phone.deltaDown ? "" : " up"}`} aria-hidden="true">
-              {phone.deltaDown ? "↘" : "↗"}
-            </span>
-          </div>
-
-          <span className={`phone-delta-pill${phone.deltaDown ? "" : " up"}`}>
-            {phone.deltaDown ? "▼" : "▲"} {phone.delta}
-          </span>
-
-          <div className="phone-chart-head">
-            <span>{phone.chartTitle}</span>
-            <span className="phone-chart-legend">
-              <i>●</i> Visits <b>●</b> Goal
-            </span>
-          </div>
-
-          <svg className="phone-area-chart" viewBox="0 0 210 56" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="phoneAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={isUp ? "#16A34A" : "#3B82F6"} stopOpacity="0.28" />
-                <stop offset="100%" stopColor={isUp ? "#16A34A" : "#3B82F6"} stopOpacity="0.02" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M4 12 L206 20"
-              stroke="#CBD5E1"
-              strokeWidth="1.1"
-              strokeDasharray="3 3"
-            />
-            {isUp ? (
-              <>
-                <path
-                  d="M4 44 C38 40, 68 35, 102 27 C136 19, 170 15, 206 10 L206 54 L4 54 Z"
-                  fill="url(#phoneAreaGrad)"
-                />
-                <path
-                  d="M4 44 C38 40, 68 35, 102 27 C136 19, 170 15, 206 10"
-                  stroke="#16A34A"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </>
-            ) : (
-              <>
-                <path
-                  d="M4 18 C36 22, 66 26, 102 31 C138 37, 172 41, 206 46 L206 54 L4 54 Z"
-                  fill="url(#phoneAreaGrad)"
-                />
-                <path
-                  d="M4 18 C36 22, 66 26, 102 31 C138 37, 172 41, 206 46"
-                  stroke="#2563EB"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </>
-            )}
-          </svg>
-        </div>
-
-        <div className="phone-mini-grid">
-          {phone.stats.map((s, idx) => (
-            <div className="phone-mini-card" key={s.label}>
-              <span className={`mini-dot tone-${idx}`} aria-hidden="true" />
-              <small>{s.label}</small>
-              <strong>{s.value}</strong>
-              <em>{s.delta}</em>
-            </div>
-          ))}
-        </div>
-
-        <div className="phone-blockers-card">
-          <div className="blockers-head">
-            <span>{phone.blockersTitle}</span>
-            <small>{phone.issuesTag}</small>
-          </div>
-          <ul className="blockers-list">
-            {phone.blockers.map((b, idx) => (
-              <li key={b.label}>
-                <span className="blk-num">{String(idx + 1).padStart(2, "0")}</span>
-                <span className="blk-text">{b.label}</span>
-                <span className={`blk-badge tone-${b.tone}`}>{b.badge}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="phone-bottom-cta">
-          <span className="phone-cta-spark" aria-hidden="true">✦</span>
-          <div className="phone-cta-text">
-            <strong>{phone.ctaTitle}</strong>
-            <small>{phone.ctaSub}</small>
-          </div>
-          <span className="phone-cta-go" aria-hidden="true">
-            <IconArrow size={12} />
-          </span>
-        </div>
+        <img
+          src="/images/seo-insights-phone.png"
+          alt="SEO Insights — Organic traffic dashboard"
+          className="phone-screen-img"
+          width="484"
+          height="862"
+          loading="lazy"
+        />
       </div>
     </div>
   );
@@ -235,7 +123,7 @@ export default function SeoChallenges() {
           </div>
 
           <div className="challenge-phone-col">
-            <PhoneDashboard phone={current.phone} />
+            <PhoneDashboard />
           </div>
 
           <div className="challenge-copy">

@@ -141,9 +141,9 @@ export default function CaseStudies() {
                 <div className="case-default-layer">
                   <div className="case-media">
                     <img src={c.img} alt={c.alt} loading="lazy" />
+                    {c.type && <span className="case-type-badge">{c.type}</span>}
                     <div className={`case-brand-pill ${c.pillCls}`}>
-                      <span className="case-brand-name">{c.brand}</span>
-                      {c.pillSub && <span className="case-brand-sub">{c.pillSub}</span>}
+                      <img src={c.logoImg} alt={c.brand} className="case-brand-logo" loading="lazy" />
                     </div>
                   </div>
 

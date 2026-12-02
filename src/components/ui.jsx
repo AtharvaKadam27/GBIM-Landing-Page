@@ -2,52 +2,37 @@
 
 export function LogoMark({ size = 36 }) {
   return (
-    <svg
+    <img
       className="logo-mark"
+      src="/images/gbim-mark.png"
+      alt=""
       width={size}
       height={size}
-      viewBox="0 0 48 48"
-      fill="none"
       aria-hidden="true"
-    >
-      <circle cx="20" cy="20" r="13" stroke="#e02b20" strokeWidth="4" />
-      <line x1="29.5" y1="29.5" x2="42" y2="42" stroke="#e02b20" strokeWidth="5" strokeLinecap="round" />
-      <path d="M14 20.5c1.8-3.4 5-5 8.5-4.6" stroke="#e02b20" strokeWidth="3" strokeLinecap="round" opacity="0.55" />
-    </svg>
+    />
+  );
+}
+
+export function BrandLogo({ className = "nav-logo", imgClassName = "nav-logo-img" }) {
+  return (
+    <a href="#home" className={className} aria-label="GBIM home">
+      <img
+        className={imgClassName}
+        src="/images/gbim-logo.png"
+        alt="GBIM"
+        width="531"
+        height="152"
+      />
+    </a>
   );
 }
 
 export function NavLogo() {
-  return (
-    <a href="#home" className="nav-logo" aria-label="GBIM home">
-      <svg className="nav-logo-badge" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#B32F2A" />
-        <path
-          d="M27.6 15.2c0-2.6-1.8-4.4-3.7-4.4-1.5 0-2.7 1.1-3.9 2.6-1.2-1.5-2.4-2.6-3.9-2.6-1.9 0-3.7 1.8-3.7 4.4v7.6c0 4 3 6.5 7.6 6.5 4.6 0 7.6-2.5 7.6-6.5v-1.8h-7.4"
-          stroke="#fff"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="20" cy="16.2" r="1.35" fill="#fff" />
-      </svg>
-      <span className="nav-logo-text">GBIM</span>
-    </a>
-  );
+  return <BrandLogo className="nav-logo" imgClassName="nav-logo-img" />;
 }
 
 export function Logo({ dark = false }) {
-  return (
-    <a href="#home" className={`logo${dark ? " on-dark" : ""}`} aria-label="GBIM home">
-      <LogoMark />
-      <span className="logo-text">
-        <span className="logo-name">
-          G<em>BIM</em>
-        </span>
-        <span className="logo-strap">Digital Marketing Services</span>
-      </span>
-    </a>
-  );
+  return <BrandLogo className={`logo${dark ? " on-dark" : ""}`} imgClassName="logo-img" />;
 }
 
 export const IconArrow = ({ size = 18 }) => (
@@ -181,50 +166,14 @@ export function PillButton({ children, variant = "", href = "#contact", onClick 
 
 export function SaFamilyLogo() {
   return (
-    <svg width="100" height="38" viewBox="0 0 132 48" fill="none" aria-label="SA Family Dentist">
-      <path
-        d="M15.5 7.5c-4.8 0-8.5 3.8-8.5 9.2 0 4.8 2 10.6 4.7 15.6 1.9 3.5 4.2 6.5 5.8 6.5 1.1 0 1.9-2.2 2.9-5.2.9-2.7 2-4.2 3.2-4.2s2.3 1.5 3.2 4.2c1 3 1.8 5.2 2.9 5.2 1.6 0 3.9-3 5.8-6.5 2.7-5 4.7-10.8 4.7-15.6 0-5.4-3.7-9.2-8.5-9.2-2.7 0-5 1.3-8.1 1.3s-5.4-1.3-8.1-1.3Z"
-        stroke="#6B4C9A"
-        strokeWidth="2.1"
-        strokeLinejoin="round"
-      />
-      <text
-        x="23.5"
-        y="27"
-        textAnchor="middle"
-        fill="#6B4C9A"
-        fontFamily="Georgia, serif"
-        fontWeight="700"
-        fontSize="16.5"
-        letterSpacing="-0.5"
-      >
-        SA
-      </text>
-      <line x1="47" y1="11.5" x2="124" y2="11.5" stroke="#B7B0C6" strokeWidth="1" />
-      <text
-        x="48"
-        y="24"
-        fill="#757380"
-        fontFamily="Poppins, sans-serif"
-        fontSize="11"
-        fontWeight="400"
-        letterSpacing="1.2"
-      >
-        FAMILY
-      </text>
-      <text
-        x="48"
-        y="36"
-        fill="#757380"
-        fontFamily="Poppins, sans-serif"
-        fontSize="10.2"
-        fontWeight="400"
-        letterSpacing="1.1"
-      >
-        DENTIST
-      </text>
-      <line x1="47" y1="39.5" x2="124" y2="39.5" stroke="#B7B0C6" strokeWidth="1" />
-    </svg>
+    <img
+      src="/images/sa-family-logo.png"
+      alt="SA Family Dentist"
+      className="sa-family-logo"
+      width="280"
+      height="132"
+      loading="eager"
+    />
   );
 }
 

@@ -3,6 +3,9 @@ export const IMG = {
   caseMetropolis: "/images/case-metropolis.jpg",
   caseFurny: "/images/case-furny.jpg",
   caseKitaboo: "/images/case-kitaboo.jpg",
+  caseLogoMetropolis: "/images/case-logo-metropolis.png",
+  caseLogoFurny: "/images/case-logo-furny.png",
+  caseLogoKitaboo: "/images/case-logo-kitaboo.png",
   testiSaFamily: "/images/testimonial-sa-family.jpg",
   testiVirat: "/images/portrait-virat.jpg",
   testiAbhinav: "/images/portrait-abhinav.jpg",
@@ -21,6 +24,8 @@ export const IMG = {
   storyTghDental: "/images/story-tgh-dental.jpg",
   storySaFamily: "/images/story-sa-family.jpg",
   storyGsCaltex: "/images/svc-sem.jpg",
+  storyGsCaltexLaptop: "/images/story-gs-caltex-laptop.png",
+  gsCaltexLogo: "/images/gs-caltex-logo.png",
   teamNirav: "/images/team-nirav.jpg",
   teamAnkita: "/images/team-ankita.jpg",
   teamRahul: "/images/team-rahul.jpg",
@@ -60,7 +65,9 @@ const CASE_METRICS = [
 export const CASE_STUDIES = [
   {
     brand: "METROPOLIS",
+    type: "B2C",
     pillCls: "case-pill-green",
+    logoImg: IMG.caseLogoMetropolis,
     img: IMG.caseMetropolis,
     alt: "Laptop showing the Metropolis diagnostics website",
     heroStat: "54.34%",
@@ -69,7 +76,9 @@ export const CASE_STUDIES = [
   },
   {
     brand: "FURNY",
+    type: "B2C",
     pillCls: "case-pill-cyan",
+    logoImg: IMG.caseLogoFurny,
     img: IMG.caseFurny,
     alt: "Smartphone showing the Furny furniture store",
     heroStat: "54.34%",
@@ -78,8 +87,10 @@ export const CASE_STUDIES = [
   },
   {
     brand: "KITABOO",
+    type: "B2C",
     pillCls: "case-pill-white",
     pillSub: "The Digital Textbook Platform",
+    logoImg: IMG.caseLogoKitaboo,
     img: IMG.caseKitaboo,
     alt: "Laptop showing the Kitaboo digital bookstore",
     heroStat: "54.34%",
@@ -90,25 +101,25 @@ export const CASE_STUDIES = [
 
 export const GOOGLE_REVIEWS = [
   {
-    name: "Elena Rostova",
-    role: "CTO, NEXUS AI",
+    name: "Alex Rivera",
+    role: "COO, HAUS",
     quote:
-      '"Finally, an automation partner who actually understands enterprise security requirements. No hand-waving, just solid execution."',
+      "The team didn't just build an automation; they re-engineered our entire operations workflow. We're moving twice as fast now.",
+    img: IMG.testiRitesh,
+  },
+  {
+    name: "Sarah Jenkins",
+    role: "VP ENGINEERING, DATACORP",
+    quote:
+      "“Finally, an automation partner who actually understands enterprise security requirements. No hand-waving, just solid execution.”",
     img: IMG.teamAnkita,
   },
   {
     name: "Michael Rodriguez",
     role: "VP OF SALES, GROWTHLABS",
     quote:
-      '"The team understood our complex integration requirements and built something that just works. Worth every penny."',
+      "“The team understood our complex integration requirements and built something that just works. Worth every penny.”",
     img: IMG.testiAbhinav,
-  },
-  {
-    name: "Alex Rivera",
-    role: "COO, HAUS",
-    quote:
-      "The team didn't just build an automation; they re-engineered our entire operations workflow. We're moving twice as fast now.",
-    img: IMG.testiRitesh,
   },
 ];
 
@@ -413,6 +424,26 @@ export const CHALLENGES = [
 
 export const SEO_SERVICES = [
   {
+    title: "Organic SEO Services",
+    img: IMG.seoOrganic,
+    desc: "Build lasting search rankings, topical authority, and compounding organic traffic across core buyer keywords.",
+  },
+  {
+    title: "Enterprise SEO Services",
+    img: IMG.seoEnterprise,
+    desc: "Scale technical SEO, governance, and multi-market search visibility for high-volume enterprise websites.",
+  },
+  {
+    title: "B2B SEO Services",
+    img: IMG.seoB2b,
+    desc: "Attract decision-makers and generate qualified B2B pipeline across long-consideration search journeys.",
+  },
+  {
+    title: "Ecommerce SEO Services",
+    img: IMG.seoEcommerce,
+    desc: "Turn product and category pages into revenue with SEO built for stores that need every listing to perform.",
+  },
+  {
     title: "Local SEO Services",
     img: IMG.seoLocal,
     desc: "Capture nearby customers searching with local intent across Google Maps, local packs, and city pages.",
@@ -431,11 +462,6 @@ export const SEO_SERVICES = [
     title: "AEO & GEO Services",
     img: IMG.seoAeoGeo,
     desc: "Win direct answers and citations inside Google AI Overviews, ChatGPT, and Perplexity results.",
-  },
-  {
-    title: "Ecommerce SEO Services",
-    img: IMG.seoEcommerce,
-    desc: "Turn product and category pages into revenue with SEO built for stores that need every listing to perform.",
   },
   {
     title: "LLM Optimisation Services",
@@ -460,9 +486,10 @@ export const AI_BARS = [
 
 export const STORIES = [
   {
-    id: "gs-caltex",
+    id: "gs-caltex-1",
     brand: "GS Caltex",
     brandType: "gs-caltex",
+    laptopImg: IMG.storyGsCaltexLaptop,
     tag: "AI SEO & GEO CASE STUDY",
     title: "Featured in AI Overviews",
     subtitle: "Strengthening GS Caltex's presence across AI-powered search.",
@@ -471,55 +498,33 @@ export const STORIES = [
       { value: "3 Months", label: "Growth Period", sub: "Focused GEO optimisation and tracking." },
       { value: "60+", label: "Brand Citation Rate", sub: "Presence across tracked AI responses." },
     ],
-    query: "best industrial lubricants for heavy machinery",
-    aiSummary:
-      "GS Caltex provides high-performance industrial lubricants designed for heavy machinery, delivering reliable protection and improved operational efficiency.",
-    cards: [
-      { title: "Industrial Lubricants", desc: "High-performance lubricants for demanding applications." },
-      { title: "Automotive Lubricants", desc: "Advanced engine oils for cars, bikes, and fleets." },
-      { title: "Technical Info", desc: "Datasheets and support for the right lubricant." },
+  },
+  {
+    id: "gs-caltex-2",
+    brand: "GS Caltex",
+    brandType: "gs-caltex",
+    laptopImg: IMG.storyGsCaltexLaptop,
+    tag: "AI SEO & GEO CASE STUDY",
+    title: "Featured in AI Overviews",
+    subtitle: "Strengthening GS Caltex's presence across AI-powered search.",
+    metrics: [
+      { value: "90+", label: "AI Search Queries", sub: "Relevant searches featuring the brand." },
+      { value: "3 Months", label: "Growth Period", sub: "Focused GEO optimisation and tracking." },
+      { value: "60+", label: "Brand Citation Rate", sub: "Presence across tracked AI responses." },
     ],
   },
   {
-    id: "sa-family",
-    brand: "SA Family Dentist",
-    brandType: "sa-family",
+    id: "gs-caltex-3",
+    brand: "GS Caltex",
+    brandType: "gs-caltex",
+    laptopImg: IMG.storyGsCaltexLaptop,
     tag: "AI SEO & GEO CASE STUDY",
-    title: "Recommended in Local AI Answers",
-    subtitle: "Growing patient discovery for SA Family Dentist across AI search.",
+    title: "Featured in AI Overviews",
+    subtitle: "Strengthening GS Caltex's presence across AI-powered search.",
     metrics: [
-      { value: "120+", label: "AI Search Queries", sub: "Local dental prompts citing the clinic." },
-      { value: "3 Months", label: "Growth Period", sub: "Entity & local schema optimisation." },
-      { value: "74%", label: "Brand Citation Rate", sub: "Top recommendation share in region." },
-    ],
-    query: "trusted family dental clinic near me",
-    aiSummary:
-      "SA Family Dentist is recognised for comprehensive preventive care, cosmetic dentistry, and patient-first treatment plans with strong local reviews.",
-    cards: [
-      { title: "Family Dentistry", desc: "Preventive checkups for children and adults." },
-      { title: "Cosmetic Care", desc: "Modern smile design and whitening treatments." },
-      { title: "Patient Reviews", desc: "Verified 5-star care across Google & AI." },
-    ],
-  },
-  {
-    id: "tgh-dental",
-    brand: "TGH Dental",
-    brandType: "tgh-dental",
-    tag: "AI SEO & GEO CASE STUDY",
-    title: "Cited Across ChatGPT & Perplexity",
-    subtitle: "Expanding TGH Dental's authority across conversational AI engines.",
-    metrics: [
-      { value: "85+", label: "AI Search Queries", sub: "High-intent treatment queries captured." },
-      { value: "4 Months", label: "Growth Period", sub: "Structured FAQ & authority rollout." },
-      { value: "68+", label: "Brand Citation Rate", sub: "Consistent brand mentions in AI answers." },
-    ],
-    query: "best implant specialist clinic with digital scans",
-    aiSummary:
-      "TGH Dental combines 3D digital diagnostics with specialist implantology, ranking among top-cited clinics for restorative dental procedures.",
-    cards: [
-      { title: "Dental Implants", desc: "Precision guided implantology solutions." },
-      { title: "3D Diagnostics", desc: "Digital scanning for accurate care plans." },
-      { title: "Book Visit", desc: "Instant appointment scheduling online." },
+      { value: "90+", label: "AI Search Queries", sub: "Relevant searches featuring the brand." },
+      { value: "3 Months", label: "Growth Period", sub: "Focused GEO optimisation and tracking." },
+      { value: "60+", label: "Brand Citation Rate", sub: "Presence across tracked AI responses." },
     ],
   },
 ];

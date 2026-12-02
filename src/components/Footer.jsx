@@ -1,25 +1,10 @@
-import { IconMailSolid } from "./ui";
+import { BrandLogo, IconMailSolid } from "./ui";
 import { FOOTER_COLS } from "../data/content";
 
 const OTHER_BRANCHES = ["Pune", "Bangalore", "Vadodara", "Delhi"];
 
 function FooterBrandMark() {
-  return (
-    <a href="#home" className="footer-logo" aria-label="GBIM home">
-      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#B32F2A" />
-        <path
-          d="M27.6 15.2c0-2.6-1.8-4.4-3.7-4.4-1.5 0-2.7 1.1-3.9 2.6-1.2-1.5-2.4-2.6-3.9-2.6-1.9 0-3.7 1.8-3.7 4.4v7.6c0 4 3 6.5 7.6 6.5 4.6 0 7.6-2.5 7.6-6.5v-1.8h-7.4"
-          stroke="#fff"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="20" cy="16.2" r="1.35" fill="#fff" />
-      </svg>
-      <span>GBIM</span>
-    </a>
-  );
+  return <BrandLogo className="footer-logo" imgClassName="footer-logo-img" />;
 }
 
 function PartnerBadges() {
